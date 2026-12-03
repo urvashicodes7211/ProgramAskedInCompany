@@ -9,11 +9,13 @@ Rotation Rules
 
 #include<stdio.h>
 int main(){
-    int m , n , i , j , temp;
+    int m,n,i,j;
+
     printf("Enter row and column : ");
     scanf("%d %d",&m,&n);
 
     int a[m][n];
+    int b[n][m];
 
     for(i=0;i<m;i++){
         for(j=0;j<n;j++){
@@ -21,31 +23,17 @@ int main(){
             scanf("%d",&a[i][j]);
         }
     }
-    for(i=0;i<m;i++){
-        for(j=i;j<n;j++){
-            temp = a[j][i];
-            a[j][i] = a[i][j];
-            a[i][j] = temp;
-        }
-    }
+
     for(i=0;i<m;i++){
         for(j=0;j<n;j++){
-           if(j == 0){
-                temp = a[i][j] ; 
-                a[i][j] = a[i][n-1];
-                a[i][n-1] = temp;
-           }
-           if(j == n-1){
-                temp = a[i][j] ; 
-                a[i][j] = a[i][n-1];
-                a[i][n-1] = temp;
-           }
+            b[j][m-1-i] = a[i][j];
         }
     }
-    
-    for(i=0;i<m;i++){
-        for(j=0;j<n;j++){
-            printf("%d ",a[i][j]);
+
+
+    for(i=0;i<n;i++){
+        for(j=0;j<m;j++){
+            printf("%d ",b[i][j]);
         }
         printf("\n");
     }
